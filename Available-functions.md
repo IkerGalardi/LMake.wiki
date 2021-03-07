@@ -47,7 +47,7 @@ lmake_set_compiler_flags("-pthread")
 Setups the output file.
 ### Recomendation and examples
 ```lua
-lmake_set_compiler_out(bin/%.o)
+lmake_set_compiler_out("bin/%.o")
 ```
 This will compile the file into `bin/main.c.o`.
 ## lmake_compile(files)
