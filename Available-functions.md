@@ -15,7 +15,7 @@ To see the version of lmake just type `lmake --version` or `lmake -v` on the com
 
 ## lmake_set_compiler(compiler)
 ### Arguments
-* compiler: absolute path to the compiler
+* compiler: path to the compiler
 ### Description
 Setups the compiler.
 ### Recomendation and examples
@@ -58,4 +58,51 @@ Compiles the files specified.
 ### Recomendation and examples
 ```lua
 lmake_compile("src/main.c src/print.c")
+```
+
+## lmake_set_linker(linker)
+### Arguments
+* linker: path to the linker
+### Description
+Setups the linker.
+### Recomendation and examples
+```lua
+lmake_set_linker("/bin/ld")
+```
+
+## lmake_set_linker_flags(flags)
+### Arguments
+* flags: the flags to be passed to the linker
+### Description
+Setups the linker flags.
+### Recomendation and examples
+If multiple flags need to be passed, they need to be space separated.
+
+The `-o` and `-c` flags should not be added, they are added automatically by lmake.
+
+```lua
+lmake_set_linker_flags("-O3 -Isrc")
+```
+```lua
+lmake_set_linker_flags("-pthread")
+```
+
+## lmake_set_linker_out(out)
+### Arguments
+* out: path to the final executable
+### Description
+Setups the output file.
+### Recomendation and examples
+```lua
+lmake_set_linker_out("bin/app")
+```
+This will link the file into `bin/app`.
+## lmake_link(files)
+### Arguments
+* files: space separated path to files.
+### Description
+Compiles the files specified.
+### Recomendation and examples
+```lua
+lmake_link("bin/main.c.o bin/print.c.o")
 ```
