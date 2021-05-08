@@ -81,10 +81,7 @@ If multiple flags need to be passed, they need to be space separated.
 The `-o` and `-c` flags should not be added, they are added automatically by lmake.
 
 ```lua
-lmake_set_linker_flags("-O3 -Isrc")
-```
-```lua
-lmake_set_linker_flags("-pthread")
+lmake_set_linker_flags("-lX11 -lGL")
 ```
 
 ## lmake_set_linker_out(out)
@@ -101,8 +98,59 @@ This will link the file into `bin/app`.
 ### Arguments
 * files: space separated path to files.
 ### Description
-Compiles the files specified.
+Links the files specified.
 ### Recomendation and examples
 ```lua
 lmake_link("bin/main.c.o bin/print.c.o")
+```
+
+## lmake_chdir(path)
+### Arguments
+* path: path to change the working directory.
+### Description
+Changes the working directory to the specified one
+### Recomendation and examples
+```lua
+lmake_chdir("path/to/change")
+```
+
+## lmake_chdir_last()
+### Description
+Changes the working directory to the last.
+### Recomendation and examples
+```lua
+lmake_chdir_last()
+```
+
+## lmake_exec(command)
+### Arguments
+* command: command to be executed.
+### Description
+Compiles the files specified.
+### Recomendation and examples
+```lua
+lmake_exec("rm bin/app")
+```
+
+## lmake_error(message)
+### Arguments
+* message: message to print when erroring.
+### Description
+Prints an error message and exits.
+### Recomendation and examples
+```lua
+lmake_error("You are stupid, why u do that!!!")
+```
+
+## lmake_find(regex)
+### Arguments
+* regex: bash like syntax regex
+### Description
+Finds all files in the given path including the regex. Regex function is similar to bash's one (* = all files in given directory).
+### Recomendation and examples
+```lua
+lmake_find("src/*.c")
+```
+```lua
+lmake_find("src/**.c")
 ```
